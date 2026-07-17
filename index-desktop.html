@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SPCAR</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+body{
+
+    background:#000;
+    color:#D4AF37;
+    overflow:hidden;
+
+}
+
+/* ===================================
+   HEADER
+=================================== */
+
+header{
+
+    height:72px;
+
+    display:grid;
+
+    grid-template-columns:repeat(9,1fr);
+
+    border-bottom:1px solid #202020;
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+header button{
+
+    background:#000;
+
+    color:#D4AF37;
+
+    border:none;
+
+    border-right:1px solid #202020;
+
+    cursor:pointer;
+
+    letter-spacing:1px;
+
+    font-size:13px;
+
+    transition:.3s;
+
+}
+
+header button:last-child{
+
+    border-right:none;
+
+}
+
+header button:hover{
+
+    background:#111;
+
+    color:#FFD86A;
+
+}
+
+.logo{
+
+    font-size:18px;
+
+    font-weight:300;
+
+    letter-spacing:5px;
+
+}
+
+/* ===================================
+   MAIN
+=================================== */
+
+main{
+
+    position:relative;
+
+    height:calc(100vh - 132px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+/* ===================================
+   GHOST CAR
+=================================== */
+
+.car{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1;
+
+}
+
+.car img{
+
+    width:88%;
+
+    max-width:1500px;
+
+    opacity:.08;
+
+    filter:
+        grayscale(100%)
+        blur(1.8px)
+        brightness(.75);
+
+    user-select:none;
+    pointer-events:none;
+
+}
+
+/* затемнение сверху */
+
+.car::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle,
+    transparent 20%,
+    rgba(0,0,0,.35) 65%,
+    rgba(0,0,0,.95) 100%);
+
+}
+
+/* ===================================
+   CENTER TEXT
+=================================== */
+
+.center{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+
+}
+
+.center h1{
+
+    font-size:clamp(70px,9vw,160px);
+
+    font-weight:200;
+
+    letter-spacing:18px;
+
+    color:#D4AF37;
+
+    text-shadow:
+        0 0 12px rgba(212,175,55,.15),
+        0 0 30px rgba(212,175,55,.08);
+
+}
+
+.center h2{
+
+    margin-top:24px;
+
+    font-size:26px;
+
+    font-weight:300;
+
+    letter-spacing:6px;
+
+    color:#D4AF37;
+
+}
+
+.center p{
+
+    margin-top:18px;
+
+    font-size:18px;
+
+    letter-spacing:4px;
+
+    color:#D4AF37;
+
+    opacity:.82;
+
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+footer{
+
+    height:60px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-top:1px solid #202020;
+
+    color:#D4AF37;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<button class="logo">SPCAR</button>
+
+<button>HOME</button>
+
+<button>CATALOG</button>
+
+<button>PRICING</button>
+
+<button>DONATE</button>
+
+<button>ABOUT</button>
+
+<button>LOGIN</button>
+
+<button>SETTINGS</button>
+
+<button>RULES</button>
+
+</header>
+
+<main>
+
+<div class="car">
+
+<img src="images/tesla.jpg" alt="Tesla">
+
+</div>
+
+<div class="center">
+
+<h1>SPCAR</h1>
+
+<h2>Service for professionals</h2>
+
+<p>Premium automotive marketplace</p>
+
+</div>
+
+</main>
+
+<footer>
+
+© 2026 SPCAR. All rights reserved.
+
+</footer>
+
+</body>
+</html>
